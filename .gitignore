@@ -1,0 +1,39 @@
+# Arquivos objeto e dependências de compilação
+*.o
+*.ko
+*.obj
+*.elf
+*.d
+
+# Saída do linker e cabeçalhos pré-compilados
+*.ilk
+*.map
+*.exp
+*.gch
+*.pch
+
+# Bibliotecas e objetos compartilhados
+*.lib
+*.a
+*.la
+*.lo
+*.dll
+*.so
+*.so.*
+*.dylib
+
+# Executáveis comuns
+*.exe
+*.out
+*.app
+*.hex
+
+# Arquivos de debug e símbolos
+*.dSYM/
+*.su
+*.idb
+*.pdb
+*.dwo
+
+# Pastas de build (ajuste conforme seu fluxo, ex.: CMake / Meson)
+build/
