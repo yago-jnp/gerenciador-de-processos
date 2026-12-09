@@ -35,5 +35,8 @@
 *.pdb
 *.dwo
 
-# Pastas de build (ajuste conforme seu fluxo, ex.: CMake / Meson)
-build/
+# Ignora todo o conteúdo gerado na pasta build
+build/*
+
+# Mantém a pasta visível no Git através do .gitkeep
+!build/.gitkeep

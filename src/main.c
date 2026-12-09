@@ -1,0 +1,98 @@
+#include <stdio.h>
+#include <stdlib.h>
+#define QUEUE_SIZE 100
+
+int cycles = 0;
+
+void display_menu();
+void pause();
+void clear();
+
+int main()
+{
+    int option;
+
+    do
+    {
+        display_menu();
+
+        printf("Opcao: ");
+        scanf("%d", &option);
+
+        switch (option)
+        {
+        case 1:
+            printf("Carregando processos de arquivo...\n");
+            break;
+        case 2:
+            printf("Listando processos carregados...\n");
+            break;
+        case 3:
+            printf("Salvando processos em arquivo...\n");
+            break;
+        case 4:
+            printf("Definindo quantum...\n");
+            break;
+        case 5:
+            printf("Executando um ciclo da simulacao...\n");
+            break;
+        case 6:
+            printf("Executando simulacao completa...\n");
+            break;
+        case 7:
+            printf("Exibindo estado atual do sistema...\n");
+            break;
+        case 8:
+            printf("Exibindo relatorio de resultados...\n");
+            break;
+        case 9:
+            printf("Reiniciando simulacao...\n");
+            break;
+        case 0:
+            printf("Encerrando programa...\n");
+            break;
+        default:
+            printf("Valor invalido!\n");
+        }
+
+        pause();
+        clear();
+    } while (option != 0);
+
+    printf("Programa encerrado!\n");
+
+    return 0;
+}
+
+void display_menu()
+{
+    printf(
+        "===================================\n"
+        "  CPU - GERENCIADOR DE PROCESSOS\n"
+        "===================================\n"
+        "1 - Carregar processos de arquivo\n"
+        "2 - Listar processos carregados\n"
+        "3 - Salvar processos em arquivo\n"
+        "4 - Definir quantum\n"
+        "5 - Executar um ciclo da simulacao\n"
+        "6 - Executar simulacao completa\n"
+        "7 - Exibir estado atual do sistema\n"
+        "8 - Exibir relatorio de resultados\n"
+        "9 - Reiniciar simulacao\n"
+        "0 - Encerrar programa\n");
+}
+
+void clear()
+{
+    printf("\033[H\033[2J\033[3J");
+    fflush(stdout);
+}
+
+void pause()
+{
+    // Limpa o '\n' deixado pelo scanf no buffer
+    while (getchar() != '\n')
+        ;
+    printf("Pressione Enter para continuar...");
+    getchar();
+}
