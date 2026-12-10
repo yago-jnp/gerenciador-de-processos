@@ -1,8 +1,7 @@
 # Simulador de Gerenciamento de Processos de uma CPU
 
-Projeto Integrador do curso de **Bacharelado em Ciência da Computação** (disciplinas _Linguagem de Programação I_ e _Laboratório de Linguagem de Programação I_, período letivo 2026.2), desenvolvido em **C**.
+Projeto Integrador do curso de **Bacharelado em Ciência da Computação** (disciplinas _Linguagem de Programação I_ e _Laboratório de Linguagem de Programação I_, período letivo 2026.2) na Universidade Estadual da Paraíba — Campina Grande, desenvolvido em **C**.
 
-> Universidade Estadual da Paraíba, campus Campina Grande.
 > Professor responsável: Heron Aragão Monteiro.
 
 ---
@@ -106,9 +105,9 @@ Detalhes completos em [`docs/04-scheduling.md`](docs/04-scheduling.md).
 ├── docs/                    # Documentação técnica
 ├── src/                     # Código-fonte (.c e .h)
 ├── tests/
-│   ├── entradas/            # Arquivos de processos usados nos testes
-│   └── esperados/           # Saídas esperadas (opcional)
-└── resultados/              # eventos.txt e relatorio.txt por simulação
+│   ├── inputs/            # Arquivos de processos usados nos testes
+│   └── outputs/           # Saídas esperadas (opcional)
+└── results/              # eventos.txt e relatorio.txt por simulação
 ```
 
 ---
@@ -144,8 +143,8 @@ make --version   # opcional
 **2. Clone o repositório**
 
 ```bash
-git clone <URL_DO_REPOSITORIO>   # [PREENCHER] URL do repositório
-cd <NOME_DA_PASTA>               # [PREENCHER] nome da pasta
+git clone https://github.com/yago-jnp/gerenciador-de-processos.git
+cd ./src
 ```
 
 ### Compilação
@@ -210,17 +209,17 @@ simulador.exe          # Windows
 
 ## Testes
 
-Os casos de teste, entradas e resultados estão descritos em [`docs/09-test-plan.md`](docs/09-test-plan.md). Os arquivos de entrada ficam em `tests/entradas/` e as saídas das simulações em `resultados/`, identificadas pelo conjunto de processos e pelo quantum.
+Os casos de teste, entradas e resultados estão descritos em [`docs/09-test-plan.md`](docs/09-test-plan.md). Os arquivos de entrada ficam em `tests/inputs/` e as saídas das simulações em `outputs/`, identificadas pelo conjunto de processos e pelo quantum.
 
 ---
 
 ## Equipe
 
-| Nome                              | GitHub   | Contato                                                 |
-| --------------------------------- | -------- | ------------------------------------------------------- |
-| Danilo Martins Cordeiro           | daniel   | [daniel@gmail.com](mailto:daniel@gmail.com)             |
-| Danilo Guedes da Silva            | danilo   | [daniloguedes@gmail.com](mailto:daniloguedes@gmail.com) |
-| Yago Jordas do Nascimento Pereira | yago-jnp | [yago.jnp.dev@gmail.com](mailto:yago.jnp.dev@gmail.com) |
+| Nome                              | GitHub               | Contato                                                       |
+| --------------------------------- | -------------------- | ------------------------------------------------------------- |
+| Daniel Martins Cordeiro           | danielmc2409         | [danielmc2409@gmail.com](mailto:daniel@gmail.com)             |
+| Danilo Guedes da Silva            | daniloguedesdsv-a11y | [daniloguedesdsv@gmail.com](mailto:daniloguedesdsv@gmail.com) |
+| Yago Jordas do Nascimento Pereira | yago-jnp             | [yago.jnp.dev@gmail.com](mailto:yago.jnp.dev@gmail.com)       |
 
 ---
 
