@@ -7,12 +7,13 @@
       "args": [
         "-fdiagnostics-color=always",
         "-g",
-        "${file}",
+        "-I${workspaceFolder}",
+        "${workspaceFolder}/src/*.c",
         "-o",
         "${workspaceFolder}/build/${fileBasenameNoExtension}.exe"
       ],
       "options": {
-        "cwd": "C:/msys64/ucrt64/bin"
+        "cwd": "${workspaceFolder}"
       },
       "problemMatcher": ["$gcc"],
       "group": {
