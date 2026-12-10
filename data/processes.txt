@@ -1,0 +1,5 @@
+1 Editor 5 12
+2 Navegador 2 6
+3 Terminal 1 8
+4 Compilador 4 15
+5 Calculadora 3 4
