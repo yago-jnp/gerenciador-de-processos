@@ -1,7 +1,8 @@
 #include <stdio.h>
-#include "../include/queue.h"
-
-int cycles = 0;
+#include "config/config.h"
+#include "process/process.h"
+#include "queue/queue.h"
+#include "scheduler/scheduler.h"
 
 void display_instructions();
 void display_menu();
@@ -10,6 +11,9 @@ void clear();
 
 void execute_option(int choice);
 void update_quantum(int *quantum);
+
+int quantum = 2;
+int cycles = 0;
 
 int main()
 {
@@ -38,9 +42,9 @@ int main()
 
 void display_instructions()
 {
-    printf("----- Instruções Iniciais -----");
+    printf("----- Instruções Iniciais -----\n");
     printf("1. CPU de um núcleo\n");
-    printf("2. Quantum padrão: %d\n", quantum);
+    printf("2. Quantum padrão: %u\n", quantum);
 }
 
 void display_menu()
@@ -53,11 +57,11 @@ void display_menu()
         "2 - Listar processos carregados\n"
         "3 - Salvar processos em arquivo\n"
         "4 - Definir quantum\n"
-        "5 - Executar um ciclo da simulacao\n"
-        "6 - Executar simulacao completa\n"
+        "5 - Executar um ciclo da simulação\n"
+        "6 - Executar simulação completa\n"
         "7 - Exibir estado atual do sistema\n"
-        "8 - Exibir relatorio de resultados\n"
-        "9 - Reiniciar simulacao\n"
+        "8 - Exibir relatório de resultados\n"
+        "9 - Reiniciar simulação\n"
         "0 - Encerrar programa\n");
 }
 
@@ -94,30 +98,38 @@ void execute_option(int choice)
         update_quantum(&quantum);
         break;
     case 5:
-        printf("Executando um ciclo da simulacao...\n");
+        printf("Executando um ciclo da simulação...\n");
         break;
     case 6:
-        printf("Executando simulacao completa...\n");
+        printf("Executando simulação completa...\n");
         break;
     case 7:
         printf("Exibindo estado atual do sistema...\n");
         break;
     case 8:
-        printf("Exibindo relatorio de resultados...\n");
+        printf("Exibindo relatório de resultados...\n");
         break;
     case 9:
-        printf("Reiniciando simulacao...\n");
+        printf("Reiniciando simulaçãao...\n");
         break;
     case 0:
         printf("Encerrando programa...\n");
         break;
     default:
-        printf("Valor invalido!\n");
+        printf("Valor inválido!\n");
     }
 }
 
 void update_quantum(int *quantum)
 {
-    printf("> Digite o novo quantum para a simulação: ");
-    scanf("%d", quantum);
+    printf("Quantum atual: %u\n", *quantum);
+
+    int new_value;
+    do
+    {
+        printf("> Digite o novo valor (em ms): ");
+        scanf("%u", &new_value);
+    } while (new_value < 1);
+
+    *quantum = new_value;
 }
