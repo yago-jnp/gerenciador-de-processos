@@ -158,7 +158,7 @@ gcc -std=c99 -Wall -Wextra -pedantic -o simulador src/*.c
 Ou, havendo `Makefile`:
 
 ```bash
-make
+mingw32-make run
 ```
 
 ### Execução
@@ -180,10 +180,10 @@ simulador.exe          # Windows
    5 Calculadora 3 4
    ```
 
-2. No menu, escolha `1` (carregar), informe `processos.txt`.
+2. No menu, escolha `1` (carregar), informe `processes.txt`.
 3. Escolha `4` e defina o quantum (por exemplo, `3`).
 4. Escolha `6` para executar a simulação completa.
-5. Escolha `8` para ver o relatório; confira também `eventos.txt` e `relatorio.txt`.
+5. Escolha `8` para ver o relatório; confira também `events.txt` e `report.txt`.
 
 > **[PREENCHER]** Capturas de tela ou trecho de saída real do programa.
 
@@ -198,7 +198,7 @@ simulador.exe          # Windows
 | [03 - Estruturas de dados](docs/03-data-structures.md)            | `struct`, estados e transições, dados originais vs. controle                |
 | [04 - Escalonamento](docs/04-scheduling.md)                       | Prioridade dinâmica, desempate, regras, ciclo e relógio, exemplo verificado |
 | [05 - Fila de prioridades](docs/05-priority-queue.md)             | Vetor fixo, operações, inserção, remoção, Bubble Sort                       |
-| [06 - Arquivos](docs/06-file-handling.md)                         | Formatos de `processos`, `eventos.txt` e `relatorio.txt`                    |
+| [06 - Arquivos](docs/06-file-handling.md)                         | Formatos de `processes.txt`, `events.txt` e `report.txt`                    |
 | [07 - Métricas](docs/07-metrics.md)                               | Fórmulas e invariantes de verificação                                       |
 | [08 - Interface e validação](docs/08-interface-and-validation.md) | Menu, regras de uso e tratamento de erros                                   |
 | [09 - Plano de testes](docs/09-test-plan.md)                      | Casos obrigatórios, valores esperados, tabela de resultados                 |
