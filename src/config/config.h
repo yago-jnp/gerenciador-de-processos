@@ -10,6 +10,8 @@
 #define CURRENT_WAIT_WEIGHT 2
 #define REMAINING_TIME_WEIGHT 20
 
+#define INITIAL_QUANTUM 2
+
 extern int cycles;
 extern int quantum;
 

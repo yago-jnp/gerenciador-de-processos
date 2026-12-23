@@ -20,6 +20,7 @@ typedef struct
     int remaining_time;   // Ciclos ainda necessários para conclusão do processo.
     int current_wait;     // Ciclos de espera desde a última inserção na fila de prontos
     int total_wait;       // Ciclos totais aguardando a CPU.
+    int dynamic_priority; // Valor calculado para determinar a ordem de escalonamento.
     int quanta_used;      // Número de intervalos de execução concedidos ao processo.
     int created_at;       // Valor do relógio quando o processo utilizou a CPU pela primeira vez.
     int finished_at;      // Valor do relógio quando o processo concluiu sua execução.

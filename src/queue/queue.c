@@ -4,6 +4,7 @@
 #include "queue.h"
 #include "../scheduler/scheduler.h"
 
+// Inicializa a fila.
 Queue init_queue(const Process items[], size_t size)
 {
     Queue queue = {.size = size};
@@ -19,18 +20,21 @@ Queue init_queue(const Process items[], size_t size)
     }
 
     return queue;
-} // Inicializa a fila.
+}
 
+// Verifica se a fila está vazia.
 int is_empty_queue(Queue *q_ptr)
 {
     return q_ptr->size == 0;
-} // Verifica se a fila está vazia.
+}
 
+// Verifica se a fila está cheia.
 int is_full_queue(Queue *q_ptr)
 {
     return q_ptr->size == MAX_PROCESSES;
-} // Verifica se a fila está cheia.
+}
 
+// Adiciona um processo ao final da fila.
 int enqueue(Process process, Queue *q_ptr)
 {
     if (is_full_queue(q_ptr))
@@ -42,13 +46,15 @@ int enqueue(Process process, Queue *q_ptr)
     order_processes(q_ptr->items, q_ptr->size);
 
     return 1;
-} // Adiciona um processo ao final da fila.
+}
 
+// Devolve o primeiro processo da fila.
 Process get_first_queue_process(Queue *q_ptr)
 {
     return q_ptr->items[0];
-} // Devolve o primeiro processo da fila.
+}
 
+// Remove o primeiro processo.
 int dequeue(Queue *q_ptr, Process *removed_process)
 {
     if (is_empty_queue(q_ptr))
@@ -63,8 +69,9 @@ int dequeue(Queue *q_ptr, Process *removed_process)
     q_ptr->size--;
 
     return 1;
-} // Remove o primeiro processo.
+}
 
+// Função auxiliar para converter status (ENUM) em string.
 static const char *status_to_string(ProcessStatus status)
 {
     switch (status)
@@ -78,8 +85,9 @@ static const char *status_to_string(ProcessStatus status)
     default:
         return "Desconhecido";
     }
-} // Função auxiliar para converter status (ENUM) em string.
+}
 
+// Exibir os elementos da fila na ordem de escalonamento.
 void display_processes(Queue *q_ptr)
 {
     if (is_empty_queue(q_ptr))
@@ -96,4 +104,4 @@ void display_processes(Queue *q_ptr)
                p.pid, p.name, p.priority, p.total_time,
                p.current_wait, p.quanta_used, status_to_string(p.status));
     }
-} // Exibir os elementos da fila na ordem de escalonamento.
+}

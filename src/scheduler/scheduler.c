@@ -1,21 +1,11 @@
 #include "../config/config.h"
 #include "scheduler.h"
 
-static double calculate_pd(Process p)
-{
-    // PD = 10 × P + 2 × E + 20 / R
-    int remaining_time = (p.total_time - p.current_wait) / quantum;
-    // Se um processo finalizou, então ele não faz mais parte da fila.
-    return PRIORITY_WEIGHT * p.priority + CURRENT_WAIT_WEIGHT * p.current_wait + REMAINING_TIME_WEIGHT / remaining_time;
-} // Retorna o valor da Prioridade Dinâmica (PD).
-
+// Determina se os processos devem ser trocados ou não. Inclui critérios de desempate.
 static int should_swap(Process current, Process next)
 {
-    double pd_current = calculate_pd(current);
-    double pd_next = calculate_pd(next);
-
-    if (pd_current != pd_next)
-        return pd_current < pd_next;
+    if (current.dynamic_priority != next.dynamic_priority)
+        return current.dynamic_priority < next.dynamic_priority;
 
     // Critérios de desempate:
 
@@ -24,16 +14,14 @@ static int should_swap(Process current, Process next)
         return current.current_wait < next.current_wait;
 
     // 2. Menor tempo restante de CPU.
-    int rem_current = current.total_time - current.current_wait;
-    int rem_next = next.total_time - next.current_wait;
+    if (current.remaining_time != next.remaining_time)
+        return current.remaining_time > next.remaining_time;
 
-    if (rem_current != rem_next)
-        return rem_current > rem_next;
-
-    // 3. Empate total: retorna 0 para manter a ordem original (estabilidade)
+    // 3. Empate total: retorna 0 para manter a ordem original
     return 0;
-} // Retorna 1 caso os processos devam ser trocados, senão devolve 0. Inclui critérios de desempate.
+}
 
+// Ordena processos a partir do algoritmo Bubble Sort decrescente
 void order_processes(Process items[], size_t size)
 {
     if (size < 2)
@@ -55,4 +43,4 @@ void order_processes(Process items[], size_t size)
         if (!swapped)
             break;
     }
-} // Ordena processos a partir do algoritmo Bubble Sort decrescente
+}

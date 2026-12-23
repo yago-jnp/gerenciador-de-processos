@@ -1,39 +1,45 @@
 #include <stdio.h>
+#include <string.h>
+
 #include "config/config.h"
 #include "process/process.h"
 #include "queue/queue.h"
-#include "scheduler/scheduler.h"
 
-void display_instructions();
-void display_menu();
 void pause();
 void clear();
 
-void execute_option(int choice);
-void update_quantum(int *quantum);
+void display_instructions();
+void display_menu();
 
-int quantum = 2;
-int cycles = 0;
+void execute_option(int choice);
+void update_quantum(int *quantum_ptr);
+void reset(int *quantum_ptr, Queue *queue_ptr);
 
 int main()
 {
+    clear();
     display_instructions();
     pause();
     clear();
 
     int choice;
 
-    do
+    display_menu();
+
+    printf("Opção: ");
+    scanf("%d", &choice);
+
+    while (choice != 0)
     {
+        execute_option(choice);
+        pause();
+        clear();
+
         display_menu();
 
         printf("Opção: ");
         scanf("%d", &choice);
-
-        execute_option(choice);
-        pause();
-        clear();
-    } while (choice != 0);
+    }
 
     printf("Programa encerrado!\n");
 
@@ -44,7 +50,7 @@ void display_instructions()
 {
     printf("----- Instruções Iniciais -----\n");
     printf("1. CPU de um núcleo\n");
-    printf("2. Quantum padrão: %u\n", quantum);
+    printf("2. Quantum padrão: %d\n", quantum);
 }
 
 void display_menu()
@@ -110,26 +116,40 @@ void execute_option(int choice)
         printf("Exibindo relatório de resultados...\n");
         break;
     case 9:
-        printf("Reiniciando simulaçãao...\n");
-        break;
-    case 0:
-        printf("Encerrando programa...\n");
+        printf("Reiniciando simulação...\n");
+        reset(&quantum, &queue);
         break;
     default:
         printf("Valor inválido!\n");
     }
 }
 
-void update_quantum(int *quantum)
+// Opção 4: atualizar quantum
+void update_quantum(int *quantum_ptr)
 {
-    printf("Quantum atual: %u\n", *quantum);
+    printf("Quantum atual: %d\n", *quantum_ptr);
 
     int new_value;
     do
     {
         printf("> Digite o novo valor (em ms): ");
-        scanf("%u", &new_value);
+        scanf("%d", &new_value);
     } while (new_value < 1);
 
-    *quantum = new_value;
+    *quantum_ptr = new_value;
+}
+
+// Opção 9: encerrar programa
+void reset(int *quantum_ptr, Queue *queue_ptr)
+{
+    *quantum_ptr = 2;
+
+    memcpy(queue_ptr->items + (sizeof(queue_ptr->items) / sizeof(Process)), finished_processes, sizeof(finished_processes));
+    queue_ptr->size += sizeof(finished_processes) / sizeof(Process);
+
+    for (size_t i = 0; i < queue_ptr->size; i++)
+    {
+        Process p = queue_ptr->items[i];
+        queue_ptr->items[i] = create_process(p.pid, p.name, p.priority, p.total_time);
+    }
 }

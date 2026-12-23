@@ -11,7 +11,8 @@ typedef struct
     size_t size;
 } Queue;
 
-Process finished_processes[MAX_PROCESSES];
+extern Queue queue;
+extern Process finished_processes[MAX_PROCESSES];
 
 // Protótipos (assinaturas) das funções
 Queue init_queue(const Process items[], size_t size);
