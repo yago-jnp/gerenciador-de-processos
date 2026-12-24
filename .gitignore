@@ -35,8 +35,10 @@
 *.pdb
 *.dwo
 
-# Ignora todo o conteúdo gerado na pasta build
+# Ignora todo o conteúdo gerado
 build/*
+.vscode/*
 
 # Mantém a pasta visível no Git através do .gitkeep
 !build/.gitkeep
+.vscode/
