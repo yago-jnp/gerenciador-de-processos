@@ -42,3 +42,4 @@ build/*
 # Mantém a pasta visível no Git através do .gitkeep
 !build/.gitkeep
 .vscode/
+.vscode/
