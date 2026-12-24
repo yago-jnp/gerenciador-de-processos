@@ -36,10 +36,5 @@
 *.dwo
 
 # Ignora todo o conteúdo gerado
-build/*
-.vscode/*
-
-# Mantém a pasta visível no Git através do .gitkeep
-!build/.gitkeep
-.vscode/
+build/
 .vscode/
