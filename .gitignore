@@ -38,4 +38,4 @@
 # Ignora todo o conteúdo gerado
 build/
 .vscode/
-results/
+output/
