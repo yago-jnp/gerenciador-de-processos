@@ -8,21 +8,23 @@ Projeto Integrador do curso de **Bacharelado em Ciência da Computação** (disc
 
 ## Índice
 
-1. [Sobre o Projeto](#sobre-o-projeto)
-2. [Funcionalidades](#funcionalidades)
-3. [Resumo das regras de escalonamento](#resumo-das-regras-de-escalonamento)
-4. [Tecnologias](#tecnologias)
-5. [Estrutura do repositório](#estrutura-do-repositório)
-6. [Como iniciar](#como-iniciar)
-   - [Pré-requisitos](#pré-requisitos)
-   - [Guia de instalação](#guia-de-instalação)
-   - [Compilação](#compilação)
-   - [Execução](#execução)
-   - [Exemplo rápido de uso](#exemplo-rápido-de-uso)
-7. [Documentação técnica](#documentação-técnica)
-8. [Testes](#testes)
-9. [Equipe](#equipe)
-10. [Licença](#licença)
+- [Simulador de Gerenciamento de Processos de uma CPU](#simulador-de-gerenciamento-de-processos-de-uma-cpu)
+  - [Índice](#índice)
+  - [Sobre o Projeto](#sobre-o-projeto)
+  - [Funcionalidades](#funcionalidades)
+  - [Resumo das regras de escalonamento](#resumo-das-regras-de-escalonamento)
+  - [Tecnologias](#tecnologias)
+  - [Estrutura do repositório](#estrutura-do-repositório)
+  - [Como iniciar](#como-iniciar)
+    - [Pré-requisitos](#pré-requisitos)
+    - [Guia de instalação](#guia-de-instalação)
+    - [Compilação](#compilação)
+    - [Execução](#execução)
+    - [Exemplo rápido de uso](#exemplo-rápido-de-uso)
+  - [Documentação técnica](#documentação-técnica)
+  - [Testes](#testes)
+  - [Equipe](#equipe)
+  - [Licença](#licença)
 
 ---
 
@@ -57,7 +59,7 @@ Este projeto simula essa atividade com uma **versão modificada do Round Robin**
 - **Exibir o estado atual**: relógio, quantum, processo em execução, fila ordenada com PD/espera/tempo restante, finalizados.
 - **Exibir o relatório final** (somente após a conclusão da simulação).
 - **Reiniciar a simulação** sem recarregar o arquivo, permitindo comparar quanta diferentes sobre o mesmo conjunto.
-- **Gerar arquivos de saída**: `eventos.txt` (log cronológico) e `relatorio.txt` (métricas individuais e gerais).
+- **Gerar arquivos de saída**: `events.txt` (log cronológico) e `report.txt` (métricas individuais e gerais).
 - **Tratamento de erros** para entradas, arquivos e operações inválidas, sem encerramento inesperado.
 
 ---
@@ -66,7 +68,7 @@ Este projeto simula essa atividade com uma **versão modificada do Round Robin**
 
 Prioridade dinâmica, recalculada a cada inserção na fila (divisão em ponto flutuante):
 
-```
+```txt
 PD = 10 × P + 2 × E + 20 / R
 ```
 
@@ -85,7 +87,7 @@ Detalhes completos em [`docs/04-scheduling.md`](docs/04-scheduling.md).
 | Item                                                                     | Uso                                    |
 | ------------------------------------------------------------------------ | -------------------------------------- |
 | **Linguagem C** (padrão C99 ou superior)                                 | Linguagem obrigatória do projeto       |
-| **GCC** (ou Clang)                                                       | Compilação                             |
+| **GCC**                                                                  | Compilação                             |
 | **Biblioteca padrão C** (`stdio.h`, `string.h`, `stdlib.h`, `stdbool.h`) | Entrada/saída, arquivos-texto, strings |
 | **Make** _(opcional)_                                                    | Automação da compilação                |
 | **Git**                                                                  | Controle de versão                     |
@@ -98,16 +100,19 @@ Detalhes completos em [`docs/04-scheduling.md`](docs/04-scheduling.md).
 
 > Organização **sugerida**; ajuste conforme a implementação final.
 
-```
+```bash
 .
 ├── README.md
 ├── LICENSE
+├── Makefile                 # Automação da compilação e execução
+├── build/                   # Arquivos compilados e executável (gerado pelo Make)
+│   ├── obj/                 # Arquivos objeto (.o) e dependências (.d)
+│   └── main (ou main.exe)   # Executável final
+├── input/                   # Arquivos de dados da simulação
+├── output/                  # Arquivos gerados pela simulação (events.txt e report.txt)
 ├── docs/                    # Documentação técnica
-├── src/                     # Código-fonte (.c e .h)
-├── tests/
-│   ├── inputs/            # Arquivos de processos usados nos testes
-│   └── outputs/           # Saídas esperadas (opcional)
-└── results/              # eventos.txt e relatorio.txt por simulação
+├── src/                     # Código-fonte (.c e .h) e subpastas de módulos
+└── tests/                   # Arquivos e casos de teste
 ```
 
 ---
@@ -144,35 +149,53 @@ make --version   # opcional
 
 ```bash
 git clone https://github.com/yago-jnp/gerenciador-de-processos.git
-cd ./src
+cd gerenciador-de-processos
 ```
 
 ### Compilação
 
-> **[PREENCHER]** Confirme os comandos após definir a estrutura final de arquivos.
+Com o **Make** instalado, execute na raiz do projeto:
 
 ```bash
-gcc -std=c99 -Wall -Wextra -pedantic -o simulador src/*.c
+make              # Linux/macOS (ou apenas "make all")
+mingw32-make      # Windows (MinGW)
 ```
 
-Ou, havendo `Makefile`:
+Para limpar os arquivos compilados (apaga a pasta `build/`):
 
 ```bash
-mingw32-make run
+make clean         # Linux/macOS
+mingw32-make clean # Windows
 ```
+
+> **Compilação manual (sem Make):** Caso prefira compilar diretamente com o GCC, inclua a pasta `src` nos headers e todos os arquivos `.c` (incluindo subpastas):
+>
+> ```bash
+> mkdir -p build
+> gcc -Wall -Wextra -Isrc src/*.c src/*/*.c -o build/main
+> ```
 
 ### Execução
 
+Você pode compilar e executar automaticamente em um único passo:
+
 ```bash
-./simulador            # Linux/macOS
-simulador.exe          # Windows
+make run          # Linux/macOS
+mingw32-make run  # Windows
+```
+
+Ou executar o binário gerado diretamente:
+
+```bash
+./build/main      # Linux/macOS
+build\main.exe    # Windows
 ```
 
 ### Exemplo rápido de uso
 
-1. Crie `processos.txt` (um processo por linha: `PID Nome Prioridade TempoCPU`):
+1. Crie `data/processes.txt` (um processo por linha: `PID Nome Prioridade TempoCPU`):
 
-   ```
+   ```txt
    1 Editor 5 12
    2 Navegador 2 6
    3 Terminal 1 8
@@ -215,11 +238,11 @@ Os casos de teste, entradas e resultados estão descritos em [`docs/09-test-plan
 
 ## Equipe
 
-| Nome                              | GitHub               | Contato                                                       |
-| --------------------------------- | -------------------- | ------------------------------------------------------------- |
-| Daniel Martins Cordeiro           | danielmc2409         | [danielmc2409@gmail.com](mailto:daniel@gmail.com)             |
-| Danilo Guedes da Silva            | daniloguedesdsv-a11y | [daniloguedesdsv@gmail.com](mailto:daniloguedesdsv@gmail.com) |
-| Yago Jordas do Nascimento Pereira | yago-jnp             | [yago.jnp.dev@gmail.com](mailto:yago.jnp.dev@gmail.com)       |
+| Nome                              | GitHub                                                          | Contato                                                       |
+| --------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------------- |
+| Daniel Martins Cordeiro           | [danielmc2409](https://github.com/danielmc2409)                 | [danielmc2409@gmail.com](mailto:danielmc2409@gmail.com)       |
+| Danilo Guedes da Silva            | [daniloguedesdsv-a11y](https://github.com/daniloguedesdsv-a11y) | [daniloguedesdsv@gmail.com](mailto:daniloguedesdsv@gmail.com) |
+| Yago Jordas do Nascimento Pereira | [yago-jnp](https://github.com/yago-jnp)                         | [yago.jnp.dev@gmail.com](mailto:yago.jnp.dev@gmail.com)       |
 
 ---
 
