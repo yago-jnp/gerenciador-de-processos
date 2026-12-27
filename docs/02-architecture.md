@@ -4,7 +4,7 @@ O enunciado exige **modularização**, **constantes simbólicas** e que as etapa
 
 ## 1. Visão em camadas
 
-```
+```bash
 ┌─────────────────────────────────────────┐
 │ interface   (menu, entrada, exibição)   │
 ├─────────────────────────────────────────┤
@@ -22,33 +22,33 @@ O enunciado exige **modularização**, **constantes simbólicas** e que as etapa
 
 ## 2. Módulos e responsabilidades
 
-| Módulo | Arquivos | Responsabilidade única | **Não** deve |
-|---|---|---|---|
-| `config` | `config.h` | Constantes simbólicas | Conter lógica |
-| `processo` | `processo.h/.c` | `struct Processo`, estados, inicialização/reinício dos dados de controle, cálculo da PD, comparação | Conhecer fila ou arquivos |
-| `fila` | `fila.h/.c` | Fila de prioridades em vetor fixo, Bubble Sort, operações obrigatórias | Conhecer regras de simulação |
-| `arquivo_processos` | `arquivo_processos.h/.c` | Ler, validar e gravar o arquivo de processos | Imprimir menus |
-| `escalonador` | `escalonador.h/.c` | Seleção, fim de quantum, conclusão, reinserção (Regras 1 a 7) | Fazer E/S de arquivo |
-| `simulador` | `simulador.h/.c` | Relógio virtual, ciclo (7 passos), estado global, passo a passo e completo | Interagir com o usuário |
-| `eventos` | `eventos.h/.c` | Registrar eventos em `eventos.txt` | Calcular métricas |
-| `relatorio` | `relatorio.h/.c` | Calcular métricas e gerar `relatorio.txt` | Alterar o estado da simulação |
-| `interface` | `interface.h/.c` | Menu, leitura segura de entradas, exibição do estado/listagens | Implementar regras de escalonamento |
-| `main` | `main.c` | Laço do menu e despacho | Lógica de negócio |
+| Módulo              | Arquivos                 | Responsabilidade única                                                                              | **Não** deve                        |
+| ------------------- | ------------------------ | --------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| `config`            | `config.h`               | Constantes simbólicas                                                                               | Conter lógica                       |
+| `processo`          | `processo.h/.c`          | `struct Processo`, estados, inicialização/reinício dos dados de controle, cálculo da PD, comparação | Conhecer fila ou arquivos           |
+| `fila`              | `fila.h/.c`              | Fila de prioridades em vetor fixo, Bubble Sort, operações obrigatórias                              | Conhecer regras de simulação        |
+| `arquivo_processos` | `arquivo_processos.h/.c` | Ler, validar e gravar o arquivo de processos                                                        | Imprimir menus                      |
+| `escalonador`       | `escalonador.h/.c`       | Seleção, fim de quantum, conclusão, reinserção (Regras 1 a 7)                                       | Fazer E/S de arquivo                |
+| `simulador`         | `simulador.h/.c`         | Relógio virtual, ciclo (7 passos), estado global, passo a passo e completo                          | Interagir com o usuário             |
+| `eventos`           | `eventos.h/.c`           | Registrar eventos em `eventos.txt`                                                                  | Calcular métricas                   |
+| `relatorio`         | `relatorio.h/.c`         | Calcular métricas e gerar `relatorio.txt`                                                           | Alterar o estado da simulação       |
+| `interface`         | `interface.h/.c`         | Menu, leitura segura de entradas, exibição do estado/listagens                                      | Implementar regras de escalonamento |
+| `main`              | `main.c`                 | Laço do menu e despacho                                                                             | Lógica de negócio                   |
 
 ## 3. Constantes simbólicas (`config.h`)
 
-| Constante | Valor | Uso |
-|---|---|---|
-| `MAX_PROCESSOS` | 100 | Capacidade do vetor de processos e da fila |
-| `TAM_NOME` | **[PREENCHER]** (ex.: 32) | Tamanho máximo do nome + `'\0'` |
-| `TAM_LINHA` | **[PREENCHER]** (ex.: 256) | Buffer de leitura de linhas |
-| `PRIORIDADE_MIN` / `PRIORIDADE_MAX` | 1 / 5 | Validação da prioridade base |
-| `COEF_PRIORIDADE` | 10 | Coeficiente de `P` |
-| `COEF_ESPERA` | 2 | Coeficiente de `E` |
-| `COEF_TEMPO_RESTANTE` | 20 | Numerador de `20 / R` |
-| `ARQ_EVENTOS` | `"eventos.txt"` | Nome do arquivo de eventos |
-| `ARQ_RELATORIO` | `"relatorio.txt"` | Nome do arquivo de relatório |
-| `QUANTUM_MIN` | 1 | Validação do quantum |
+| Constante                           | Valor                      | Uso                                        |
+| ----------------------------------- | -------------------------- | ------------------------------------------ |
+| `MAX_PROCESSOS`                     | 100                        | Capacidade do vetor de processos e da fila |
+| `TAM_NOME`                          | **[PREENCHER]** (ex.: 32)  | Tamanho máximo do nome + `'\0'`            |
+| `TAM_LINHA`                         | **[PREENCHER]** (ex.: 256) | Buffer de leitura de linhas                |
+| `PRIORIDADE_MIN` / `PRIORIDADE_MAX` | 1 / 5                      | Validação da prioridade base               |
+| `COEF_PRIORIDADE`                   | 10                         | Coeficiente de `P`                         |
+| `COEF_ESPERA`                       | 2                          | Coeficiente de `E`                         |
+| `COEF_TEMPO_RESTANTE`               | 20                         | Numerador de `20 / R`                      |
+| `ARQ_EVENTOS`                       | `"eventos.txt"`            | Nome do arquivo de eventos                 |
+| `ARQ_RELATORIO`                     | `"relatorio.txt"`          | Nome do arquivo de relatório               |
+| `QUANTUM_MIN`                       | 1                          | Validação do quantum                       |
 
 Os coeficientes **devem permanecer fixos** (nenhuma opção do menu os altera), mas devem ser constantes nomeadas, não números soltos no código.
 

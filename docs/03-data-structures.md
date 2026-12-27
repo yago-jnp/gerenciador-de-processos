@@ -71,7 +71,7 @@ Cada processo está em **exatamente um** estado.
 | `EM_EXECUCAO` | Usa a CPU                      |
 | `FINALIZADO`  | Concluiu todos os ciclos       |
 
-```
+```bash
         selecionado pelo escalonador
  PRONTO ───────────────────────────────▶ EM_EXECUCAO
    ▲                                        │   │

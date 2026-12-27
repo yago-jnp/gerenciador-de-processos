@@ -51,7 +51,7 @@ Ao inserir, definir `espera_atual` conforme a regra (0 na reinserção) e atribu
 - Somente pelo **início**.
 - Após remover, **deslocar** os elementos restantes uma posição para a esquerda e decrementar `tamanho`.
 
-```
+```txt
 remover_primeiro():
     se vazia: erro
     r ← elementos[0]
@@ -66,7 +66,7 @@ remover_primeiro():
 - Ordem **decrescente** de prioridade: o "maior" vai para o início.
 - Troca apenas quando o par está **estritamente fora de ordem**, o que mantém a estabilidade.
 
-```
+```txt
 bubble_sort(fila):
     para i de 0 até tamanho-2:
         trocou ← falso

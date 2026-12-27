@@ -9,15 +9,15 @@
 
 ## 2. Prioridade dinâmica (PD)
 
-```
+```txt
 PD = 10 × P + 2 × E + 20 / R
 ```
 
-| Símbolo | Significado | Fonte |
-|---|---|---|
-| `P` | Prioridade base (1 a 5) | Arquivo de entrada |
-| `E` | Tempo de espera **atual** na fila de prontos | Controle |
-| `R` | Tempo restante de CPU (> 0) | Controle |
+| Símbolo | Significado                                  | Fonte              |
+| ------- | -------------------------------------------- | ------------------ |
+| `P`     | Prioridade base (1 a 5)                      | Arquivo de entrada |
+| `E`     | Tempo de espera **atual** na fila de prontos | Controle           |
+| `R`     | Tempo restante de CPU (> 0)                  | Controle           |
 
 - A divisão `20 / R` usa **aritmética real** (`double`/`float`), nunca divisão inteira.
 - Maior PD = maior preferência.
@@ -37,7 +37,7 @@ Devem valer **em qualquer quantidade de ordenações**. Para isso, o Bubble Sort
 
 Comparação (pseudocódigo), retorna verdadeiro se `a` deve ficar **antes** de `b`:
 
-```
+```txt
 precede(a, b):
     se PD(a) != PD(b)       → PD(a) > PD(b)      // ver nota sobre tolerância em 11
     se E(a)  != E(b)        → E(a)  > E(b)
@@ -47,15 +47,15 @@ precede(a, b):
 
 ## 4. Regras de escalonamento
 
-| Regra | Descrição |
-|---|---|
-| **1. Inicialização** | Insere **todos** os processos na fila, na ordem do arquivo. Estado inicial: `R = total`, `E = 0`, acumulado `= 0`, quanta `= 0`, `PRONTO`. Depois, seleciona o primeiro da fila |
-| **2. Seleção** | Remove **somente** o primeiro elemento da fila |
-| **3. Conclusão** | `R = 0` → `FINALIZADO`; se houver prontos, seleciona o primeiro da fila |
-| **4. Fim de quantum, com prontos** | Retira o **próximo** da fila **antes** de reinserir o processo que saiu; depois reinsere (recalcula PD e ordena). Impede dois quanta consecutivos havendo concorrência |
-| **5. Fim de quantum, fila vazia** | Processo continua na CPU com novo quantum; **não** é reinserido |
-| **6. Contagem de quanta** | Incrementa a cada intervalo concedido, inclusive em continuidade (Regra 5) e em intervalo encerrado antes pela conclusão |
-| **7. Encerramento** | Quando todos os processos estiverem finalizados |
+| Regra                              | Descrição                                                                                                                                                                       |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **1. Inicialização**               | Insere **todos** os processos na fila, na ordem do arquivo. Estado inicial: `R = total`, `E = 0`, acumulado `= 0`, quanta `= 0`, `PRONTO`. Depois, seleciona o primeiro da fila |
+| **2. Seleção**                     | Remove **somente** o primeiro elemento da fila                                                                                                                                  |
+| **3. Conclusão**                   | `R = 0` → `FINALIZADO`; se houver prontos, seleciona o primeiro da fila                                                                                                         |
+| **4. Fim de quantum, com prontos** | Retira o **próximo** da fila **antes** de reinserir o processo que saiu; depois reinsere (recalcula PD e ordena). Impede dois quanta consecutivos havendo concorrência          |
+| **5. Fim de quantum, fila vazia**  | Processo continua na CPU com novo quantum; **não** é reinserido                                                                                                                 |
+| **6. Contagem de quanta**          | Incrementa a cada intervalo concedido, inclusive em continuidade (Regra 5) e em intervalo encerrado antes pela conclusão                                                        |
+| **7. Encerramento**                | Quando todos os processos estiverem finalizados                                                                                                                                 |
 
 ## 5. Relógio e ciclo
 
@@ -63,19 +63,19 @@ Relógio virtual inteiro, inicia em **0**. Cada incremento = 1 unidade de tempo.
 
 Cada ciclo executa, **nesta ordem**:
 
-| # | Operação |
-|---|---|
-| 1 | Executar 1 unidade de tempo do processo na CPU |
-| 2 | Atualizar `tempo_restante` e `quantum_restante` |
-| 3 | Incrementar `espera_atual` e `espera_acumulada` dos processos que **permaneceram na fila** neste ciclo |
-| 4 | Incrementar o relógio |
-| 5 | Verificar se o processo concluiu ou esgotou o quantum |
-| 6 | Escalonar, se necessário |
-| 7 | Verificar se todos terminaram; se sim, encerrar |
+| #   | Operação                                                                                               |
+| --- | ------------------------------------------------------------------------------------------------------ |
+| 1   | Executar 1 unidade de tempo do processo na CPU                                                         |
+| 2   | Atualizar `tempo_restante` e `quantum_restante`                                                        |
+| 3   | Incrementar `espera_atual` e `espera_acumulada` dos processos que **permaneceram na fila** neste ciclo |
+| 4   | Incrementar o relógio                                                                                  |
+| 5   | Verificar se o processo concluiu ou esgotou o quantum                                                  |
+| 6   | Escalonar, se necessário                                                                               |
+| 7   | Verificar se todos terminaram; se sim, encerrar                                                        |
 
 ### Pseudocódigo
 
-```
+```txt
 iniciar_simulacao():
     reiniciar_controle(); fila_inicializar()
     para cada processo, na ordem do arquivo: fila_inserir(p)
@@ -121,23 +121,23 @@ A fila **não** é reordenada a cada ciclo (todos os prontos ganham o mesmo `+1`
 
 Entrada: 5 processos, quantum 3.
 
-| PID | Nome | P | CPU |
-|---|---|---|---|
-| 1 | Editor | 5 | 12 |
-| 2 | Navegador | 2 | 6 |
-| 3 | Terminal | 1 | 8 |
-| 4 | Compilador | 4 | 15 |
-| 5 | Calculadora | 3 | 4 |
+| PID | Nome        | P   | CPU |
+| --- | ----------- | --- | --- |
+| 1   | Editor      | 5   | 12  |
+| 2   | Navegador   | 2   | 6   |
+| 3   | Terminal    | 1   | 8   |
+| 4   | Compilador  | 4   | 15  |
+| 5   | Calculadora | 3   | 4   |
 
 PD inicial (todos com `E = 0`): P1 = 51,67 · P4 = 41,33 · P5 = 35,00 · P2 = 23,33 · P3 = 12,50 → ordem da fila: 1, 4, 5, 2, 3.
 
 Trecho de eventos do enunciado e conferência:
 
-| Evento | Conta | Resultado |
-|---|---|---|
-| `[000]` P1 selecionado | 10·5 + 2·0 + 20/12 | **51,67** |
-| `[003]` P4 selecionado | 10·4 + 2·3 + 20/15 | **47,33** (esperou 3 ciclos) |
-| `[006]` P1 selecionado | 10·5 + 2·3 + 20/9 | **58,22** (voltou com `E=0`, esperou 3 ciclos, `R=9`) |
+| Evento                 | Conta              | Resultado                                             |
+| ---------------------- | ------------------ | ----------------------------------------------------- |
+| `[000]` P1 selecionado | 10·5 + 2·0 + 20/12 | **51,67**                                             |
+| `[003]` P4 selecionado | 10·4 + 2·3 + 20/15 | **47,33** (esperou 3 ciclos)                          |
+| `[006]` P1 selecionado | 10·5 + 2·3 + 20/9  | **58,22** (voltou com `E=0`, esperou 3 ciclos, `R=9`) |
 
 Observações importantes que o exemplo confirma:
 

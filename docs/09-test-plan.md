@@ -57,7 +57,7 @@ Quanta = **3** · espera = 0 · resposta = 0 · retorno = 5 · tempo total = 5. 
 
 ### C2: dois processos, prioridades diferentes (T09, T17)
 
-```
+```txt
 1 A 5 4
 2 B 1 4
 ```
@@ -82,7 +82,7 @@ Note que A mantém a maior PD, mas **não** recebe dois quanta seguidos (B é se
 
 ### C3: iguais, quantum 1 (T10, T13)
 
-```
+```txt
 1 X 3 2
 2 Y 3 2
 ```
@@ -101,7 +101,7 @@ Espera: X = 1, Y = 2 · resposta: X = 0, Y = 1 · retorno: 3 e 4 · quanta: 2 e 
 
 ### C4: CPU menor que o quantum (T11, T14)
 
-```
+```txt
 1 A 5 2
 2 B 1 3
 ```
@@ -111,7 +111,7 @@ Quanta: 1 e 1 · espera: 0 e 2 · resposta: 0 e 2 · retorno: 2 e 5 · médias *
 
 ### C5: CPU igual ao quantum (T12)
 
-```
+```txt
 1 A 5 3
 2 B 1 3
 ```

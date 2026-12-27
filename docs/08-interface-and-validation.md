@@ -2,7 +2,7 @@
 
 ## 1. Menu textual (sugestão do enunciado)
 
-```
+```bash
 ===================================
  CPU - GERENCIADOR DE PROCESSOS
 ===================================

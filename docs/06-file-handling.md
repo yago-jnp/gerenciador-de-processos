@@ -5,8 +5,8 @@ O sistema usa três arquivos-texto:
 | Arquivo                                                 | Operações         | Finalidade                        |
 | ------------------------------------------------------- | ----------------- | --------------------------------- |
 | Arquivo de processos (nome livre, ex.: `processos.txt`) | Leitura e escrita | Dados originais dos processos     |
-| `eventos.txt`                                           | Escrita           | Registro cronológico da simulação |
-| `relatorio.txt`                                         | Escrita           | Resultados e métricas             |
+| `events.txt`                                            | Escrita           | Registro cronológico da simulação |
+| `report.txt`                                            | Escrita           | Resultados e métricas             |
 
 ## 1. Arquivo de processos
 
@@ -14,13 +14,13 @@ O sistema usa três arquivos-texto:
 
 Uma linha por processo, campos separados por **espaços em branco**, nesta ordem:
 
-```
+```txt
 PID Nome PrioridadeBase TempoTotalCPU
 ```
 
 Exemplo:
 
-```
+```txt
 1 Editor 5 12
 2 Navegador 2 6
 3 Terminal 1 8
@@ -54,7 +54,7 @@ Exemplo:
 - Sem processos carregados → erro (nada a gravar).
 - Permitida a qualquer momento, inclusive durante ou após a simulação.
 
-## 2. Arquivo de eventos (`eventos.txt`)
+## 2. Arquivo de eventos (`events.txt`)
 
 Registro cronológico; cada linha traz o **relógio** (e o **PID**, quando aplicável).
 
@@ -70,7 +70,7 @@ Registro cronológico; cada linha traz o **relógio** (e o **PID**, quando aplic
 
 ### 2.2 Exemplo do enunciado (quantum = 3)
 
-```
+```txt
 [000] Inicio da simulacao. Quantum = 3
 [000] Processo 1 selecionado. PD = 51.67
 [003] Processo 1 esgotou seu quantum.
@@ -90,7 +90,7 @@ O formato pode ser adaptado, desde que permita acompanhar e **verificar** a sequ
 
 > **[PREENCHER]** Texto final das mensagens (finalização, continuidade, encerramento): `________________`
 
-## 3. Arquivo de resultados (`relatorio.txt`)
+## 3. Arquivo de resultados (`report.txt`)
 
 Gerado ao **final** da simulação; só é disponibilizado como relatório final após a conclusão.
 
@@ -104,9 +104,9 @@ Quantidade de processos executados · quantum utilizado · tempo total da simula
 
 Fórmulas em [07 - Métricas](07-metrics.md). Médias com **duas casas decimais**.
 
-### 3.3 Esboço de leiaute (ilustrativo)
+### 3.3 Esboço de layout (ilustrativo)
 
-```
+```txt
 ==================== RELATORIO FINAL ====================
 Processos executados : N        Quantum : Q
 Tempo total          : T
@@ -123,16 +123,16 @@ Ordem de finalizacao    : P_a, P_b, ...
 
 ## 4. Organização dos resultados (entregável)
 
-É preciso identificar o **conjunto de processos** e o **quantum** de cada simulação. Como os nomes `eventos.txt` e `relatorio.txt` são regravados, sugere-se **copiar** as saídas após cada execução:
+É preciso identificar o **conjunto de processos** e o **quantum** de cada simulação. Como os nomes `events.txt` e `report.txt` são regravados, sugere-se **copiar** as saídas após cada execução:
 
-```
-resultados/
+```bash
+results/
 └── <conjunto>_q<quantum>/
-    ├── eventos.txt
-    └── relatorio.txt
+    ├── events.txt
+    └── report.txt
 ```
 
-Exemplo: `resultados/processos_exemplo_q3/`.
+Exemplo: `results/processos_exemplo_q3/`.
 
 ## 5. Espaço para preenchimento
 
